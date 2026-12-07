@@ -12,6 +12,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Every image in this repository is tracked by Git LFS (see
+          # .gitattributes). Without this, checkout writes the ~130-byte
+          # pointer files instead of the images, Vite copies those pointers
+          # into dist/ as if they were pictures, and the site serves them with
+          # a 200 and a Content-Type of image/jpeg — so nothing fails loudly.
+          # The page just shows broken images.
+          #
+          # This is why public/images was unusable and the photographs were
+          # being served from Cloudinary and Firebase Storage instead. Fixing
+          # the checkout removes the reason for those external dependencies.
+          lfs: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
