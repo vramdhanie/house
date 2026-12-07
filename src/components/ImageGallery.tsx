@@ -10,151 +10,165 @@ const ImageGallery: React.FC = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
-  const [preloadedImages, setPreloadedImages] = useState<Set<string>>(new Set());
 
   const images: ImageData[] = [
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/exterior2.png?alt=media&token=60fcdb02-8d62-483c-a3a2-4ba078ae1835",
-      alt: "Side view of the property",
-      caption: "Large front yard with driveway and pedestrian walkway"
+      src: "/images/gallery/01-front-of-house.jpg",
+      alt: "The front of the house with its enclosed two-car garage",
+      caption: "Front of the house — enclosed 2-car garage with a remote roll-up door"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/front_yard.jpeg?alt=media&token=6da4eb3b-9321-42f5-b0c6-41eb0f28b4b8",
-      alt: "Front view of the property",
-      caption: "Remote control garage"
+      src: "/images/gallery/02-driveway.jpg",
+      alt: "Concrete driveway and front yard",
+      caption: "Driveway with parking for several cars, behind a remote-controlled gate"
     },
     {
-        src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/exterior5.jpeg?alt=media&token=024cfc95-ae85-49db-ad7b-aa9eaaaa78a9",
-        alt: "Side view of the property",
-        caption: "Another view of front yard"
-      },
-    {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/Front_door.jpg?alt=media&token=79a2c954-6b1f-4097-93e8-a4f19c883ab0",
-      alt: "Front door entrance",
-      caption: "Main entrance"
+      src: "/images/gallery/03-entrance.jpg",
+      alt: "Covered front entrance with a wrought iron door",
+      caption: "Covered front entrance"
     },
     {
-        src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/side_gate.jpeg?alt=media&token=93d0dc19-865b-4cfa-bbd8-f829d15d9bcb",
-        alt: "Side gate",
-        caption: "Side gate and high fence secure the backyard"
-      },
-    {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/backyard.jpeg?alt=media&token=43c06ed2-3093-40bc-8a77-8d5039393ff6",
-      alt: "Backyard",
-      caption: "Backyard - space for outdoor toilet and storage room including water pump"
+      src: "/images/gallery/04-garage.jpg",
+      alt: "Inside the enclosed two-car garage",
+      caption: "Enclosed 2-car garage, with storage shelving"
     },
     {
-        src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/limetree.jpeg?alt=media&token=adf40166-eba9-4c4c-8e5e-52cee718f9c4",
-        alt: "Lime tree",
-        caption: "Lime tree in the backyard"
-      },
-      {
-        src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/pedestrian_gate.jpeg?alt=media&token=168c41f1-165e-4767-bc4c-bf948fabe049",
-        alt: "Pedestrian gate",
-        caption: "Pedestrian gate"
-      },
-    {
-        src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/kitchen.png?alt=media&token=e7f46fc1-1791-49b3-b00f-756451109202",
-        alt: "Modern kitchen",
-        caption: "Kitchen - recently renovated"
-      },
-      {
-        src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/kitchen_detail.jpeg?alt=media&token=f0480e14-3d46-442e-b7dd-b931b20826f7",
-        alt: "Kitchen detail",
-        caption: "Kitchen detail"
-      },
-    {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/livingroom.png?alt=media&token=34472cb7-4459-4953-bd31-553d03ee4c42",
-      alt: "Spacious living room",
-      caption: "Living room"
+      src: "/images/gallery/05-side-gate.jpg",
+      alt: "Side gate and high perimeter fence",
+      caption: "Side gates and a high fence secure the backyard"
     },
     {
-        src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/living_room.jpeg?alt=media&token=9fa0c0d7-2ac4-468f-b3d2-387210313d47",
-        alt: "Spacious living room",
-        caption: "Open concept"
-      },
-    {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/dining_living.png?alt=media&token=bdd3423c-72a7-4c59-bb6c-232641883595",
-      alt: "Dining and living area",
-      caption: "Dining and living area"
+      src: "/images/gallery/06-entry.jpg",
+      alt: "Entry foyer looking in from the front door",
+      caption: "Entry foyer"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/bedroom.png?alt=media&token=fcbfc790-b187-4724-976d-288bfc3bac6b",
-      alt: "Additional bedroom",
-      caption: "Bedroom"
+      src: "/images/gallery/07-open-plan.jpg",
+      alt: "Open plan kitchen, dining and living area",
+      caption: "Open plan — kitchen, dining and living in one space"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/Master_bedroom.jpg?alt=media&token=2523edb2-18fb-4592-9e06-8f79da4d3d7f",
-      alt: "Master bedroom",
+      src: "/images/gallery/08-living-area.jpg",
+      alt: "Living area looking toward the shutters at the back of the house",
+      caption: "Living area, looking toward the back of the house"
+    },
+    {
+      src: "/images/gallery/09-kitchen.jpg",
+      alt: "Kitchen with a island and pendant lighting",
+      caption: "Kitchen — new cabinets, quartz counters and a 7-foot island with prep sink"
+    },
+    {
+      src: "/images/gallery/10-kitchen-from-living.jpg",
+      alt: "The kitchen seen from the living area",
+      caption: "The kitchen seen from the living area"
+    },
+    {
+      src: "/images/gallery/11-hallway.jpg",
+      alt: "Hallway leading to the bedrooms",
+      caption: "Hallway to the bedrooms"
+    },
+    {
+      src: "/images/gallery/12-master-bedroom.jpg",
+      alt: "Master bedroom with wood-look flooring",
       caption: "Master bedroom"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/Master_bath_1.jpg?alt=media&token=0a6464e9-7bd5-461f-a874-8224ead31964",
-      alt: "Master bathroom",
-      caption: "Master bathroom"
+      src: "/images/gallery/13-master-bath.jpg",
+      alt: "Master bathroom with dual sinks",
+      caption: "Master bathroom — dual sinks, with a separate tub and shower"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/Master_bath_2.jpg?alt=media&token=b49e3c50-cdd8-4e87-b10a-e2eef4783ca4",
-      alt: "Additional master bathroom angle",
-      caption: "Master bathroom"
+      src: "/images/gallery/14-master-bath-tub.jpg",
+      alt: "Master bathroom tub and glass shower",
+      caption: "Master bathroom — tub and glass shower"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/Master_closet_2.jpg?alt=media&token=759b339f-af1d-4750-b90b-01733e3f40ba",
-      alt: "Master closet",
-      caption: "Master closet"
+      src: "/images/gallery/15-walk-in-closet.jpg",
+      alt: "Walk-in closet off the master suite",
+      caption: "Walk-in closet off the master suite"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/Master_closet_1.jpg?alt=media&token=408f0f89-f630-4a42-9cba-89df4c3fce1d",
-      alt: "Master closet",
-      caption: "Master closet"
+      src: "/images/gallery/16-bedroom-two.jpg",
+      alt: "Second bedroom with built-in shelving",
+      caption: "Second bedroom, with built-in shelving"
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/sonika-rustic.firebasestorage.app/o/floor_plan.jpeg?alt=media&token=be32ff95-83d4-452f-b564-453bbcc00e43",
-      alt: "Floor plan",
-      caption: "Floor plan"
-    }
-    
-    
-    
+      src: "/images/gallery/17-bedroom-three.jpg",
+      alt: "Third bedroom with a built-in wardrobe",
+      caption: "Third bedroom, with a built-in wardrobe"
+    },
+    {
+      src: "/images/gallery/18-office.jpg",
+      alt: "Home office with a built-in desk and shelving",
+      caption: "The office — equally usable as a fifth bedroom"
+    },
+    {
+      src: "/images/gallery/19-powder-room.jpg",
+      alt: "Half bathroom with vanity and toilet",
+      caption: "Half bathroom"
+    },
+    {
+      src: "/images/gallery/20-laundry.jpg",
+      alt: "Separate laundry and utility room with a sink",
+      caption: "Separate laundry and utility room"
+    },
+    {
+      src: "/images/gallery/21-back-porch.jpg",
+      alt: "Covered back porch enclosed with wrought iron gates",
+      caption: "Covered back porch, enclosed with wrought iron gates"
+    },
+    {
+      src: "/images/gallery/22-porch-garden-view.jpg",
+      alt: "View from the back porch out into the garden",
+      caption: "Looking out from the back porch"
+    },
+    {
+      src: "/images/gallery/23-backyard.jpg",
+      alt: "Backyard with lawn and perimeter wall",
+      caption: "Backyard — room for an outdoor toilet and a storage room"
+    },
+    {
+      src: "/images/gallery/24-lime-tree.jpg",
+      alt: "Lime tree growing in the backyard",
+      caption: "One of the fruit trees: julie and starch mango, cherry, portugal, plum, coconut and limes"
+    },
+    {
+      src: "/images/gallery/25-floor-plan.jpg",
+      alt: "Floor plan of the house",
+      caption: "Floor plan — 4 bedrooms, office, 2.5 bathrooms and an enclosed garage"
+    },
   ];
 
-  // Preload all images when component mounts
+  /**
+   * All twenty photographs used to be fetched at full size the moment the
+   * component mounted, in parallel, before the visitor had scrolled anywhere
+   * near the gallery. On a phone on mobile data — which is how most people
+   * in Trinidad will open this link, often from WhatsApp — that is several
+   * megabytes spent before the hero has finished painting, and it competes
+   * with the one image that actually matters.
+   *
+   * The browser handles this better than we can: the selected image is in the
+   * markup so it loads immediately, and the thumbnails below carry
+   * loading="lazy" so they arrive as the gallery comes into view. What is
+   * kept is the neighbour prefetch — the next and previous frames only —
+   * because that is what makes arrow-key paging feel instant without
+   * downloading the whole set.
+   */
   useEffect(() => {
-    const preloadImages = async () => {
-      const preloadPromises = images.map((image, index) => {
-        return new Promise<void>((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => {
-            setPreloadedImages(prev => new Set(prev).add(image.src));
-            console.log(`Preloaded image ${index + 1}: ${image.src}`);
-            resolve();
-          };
-          img.onerror = () => {
-            console.error(`Failed to preload image ${index + 1}: ${image.src}`);
-            reject();
-          };
-          img.src = image.src;
-        });
-      });
-
-      try {
-        await Promise.all(preloadPromises);
-        console.log('All images preloaded successfully!');
-      } catch (error) {
-        console.warn('Some images failed to preload:', error);
-      }
-    };
-
-    preloadImages();
-  }, []);
+    const neighbours = [
+      (selectedImageIndex + 1) % images.length,
+      (selectedImageIndex - 1 + images.length) % images.length,
+    ];
+    neighbours.forEach((i) => {
+      const img = new Image();
+      img.src = images[i].src;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedImageIndex]);
 
   const handleImageError = (index: number) => {
     console.error(`Failed to load image: ${images[index].src}`);
     setImageErrors(prev => new Set(prev).add(index));
-  };
-
-  const handleImageLoad = (index: number) => {
-    console.log(`Successfully loaded image: ${images[index].src}`);
   };
 
   const openLightbox = (index: number) => {
@@ -212,7 +226,14 @@ const ImageGallery: React.FC = () => {
 
         {/* Main Image with Caption */}
         <div className="mb-8">
-          <div className="relative aspect-video rounded-lg overflow-hidden shadow-lg bg-gray-100">
+          {/* 4:3 on a dark ground rather than 16:9 on light grey. Most of the
+              room photographs are portrait, and a portrait image letterboxed
+              inside a wide pale box reads as a loading failure. Against dark
+              the bars look like a lightbox surround, which is what they are,
+              and the photographs carry better. object-contain stays: cropping
+              a room to fill the frame throws away the part a buyer is trying
+              to see. */}
+          <div className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-lg bg-gray-900">
             <button
               type="button"
               onClick={() => openLightbox(selectedImageIndex)}
@@ -224,7 +245,6 @@ const ImageGallery: React.FC = () => {
                 alt={images[selectedImageIndex].alt}
                 className="w-full h-full object-contain"
                 onError={() => handleImageError(selectedImageIndex)}
-                onLoad={() => handleImageLoad(selectedImageIndex)}
               />
 
               {/* Hover/Focus overlay cue */}
@@ -281,8 +301,9 @@ const ImageGallery: React.FC = () => {
                   src={image.src}
                   alt={image.alt}
                   className="w-full h-full object-contain"
+                  loading="lazy"
+                  decoding="async"
                   onError={() => handleImageError(index)}
-                  onLoad={() => handleImageLoad(index)}
                 />
               )}
               {/* Hover caption for thumbnails - only visible on hover */}
@@ -350,7 +371,6 @@ const ImageGallery: React.FC = () => {
                 }}
                 draggable={false}
                 onError={() => handleImageError(selectedImageIndex)}
-                onLoad={() => handleImageLoad(selectedImageIndex)}
               />
 
               {/* Previous Button */}
