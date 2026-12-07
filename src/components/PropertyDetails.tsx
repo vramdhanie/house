@@ -1,6 +1,51 @@
 import React from 'react';
+import { VALUATION_TEXT, PRICE_PER_SQ_FT, BELOW_VALUATION_PCT } from '../lib/listing';
 
 const PropertyDetails: React.FC = () => {
+  /**
+   * All confirmed by the owners.
+   *
+   * The mortgage entry is worded as a discharge rather than as "no
+   * encumbrances", because there is a mortgage on the property and it is
+   * cleared out of the sale proceeds at closing. That is the ordinary way a
+   * mortgaged house changes hands in Trinidad and a buyer's attorney handles
+   * it as routine — but it is not the same statement as "unencumbered", and
+   * a buyer who found a charge on the deed after reading that word here
+   * would be right to walk. Saying plainly how it will be handled is both
+   * accurate and more reassuring than silence, since the alternative is the
+   * buyer discovering it themselves during the title search.
+   */
+  const titleFacts = [
+    {
+      label: 'Freehold land',
+      detail: 'Owned outright under deed — not leasehold, not state land.',
+    },
+    {
+      label: 'Land & building taxes',
+      detail: 'Paid up to date. Receipts available.',
+    },
+    {
+      label: 'WASA',
+      detail: 'Account clear. Clearance certificate obtained on signing, as it is valid for three months.',
+    },
+    {
+      label: 'Approved plans',
+      detail: 'Approved building plans and Completion Certificate from Town & Country Planning.',
+    },
+    {
+      label: 'Mortgage',
+      detail: 'Discharged from the sale proceeds at closing. No other encumbrances on the deed.',
+    },
+    {
+      label: 'Professional valuation',
+      detail: `Valued at ${VALUATION_TEXT}. Report available to serious buyers on request.`,
+    },
+    {
+      label: 'No agent commission',
+      detail: 'Sold directly by the owners, so neither side pays a percentage.',
+    },
+  ];
+
   const features = [
     { icon: "🏠", label: "Square Footage", value: "3,100 sq ft" },
     { icon: "🛏️", label: "Bedrooms", value: "4 + Office" },
@@ -132,6 +177,68 @@ const PropertyDetails: React.FC = () => {
                 <span className="text-gray-700 text-sm">{feature}</span>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Title & Documents.
+
+            The section most Trinidad listings leave out and the one a serious
+            buyer's attorney goes looking for first. Freehold tenure, a clean
+            deed and current taxes are what turn "interested" into an offer,
+            and saying so up front removes a round of questions before anyone
+            has driven out to Caroni.
+
+            Only claims we can stand behind appear here. See CONFIRM_WITH_OWNER
+            below for the ones still to be verified — do not move them up into
+            the rendered list until someone has actually checked. */}
+        <div className="mt-8 bg-white p-8 rounded-lg shadow-sm border-l-4 border-green-600">
+          <h3 className="text-2xl font-bold text-gray-900 mb-2">Title &amp; Documents</h3>
+          <p className="text-gray-600 mb-6 text-sm">
+            Sold privately by the owners &mdash; no agent commission on either side.
+          </p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {titleFacts.map((fact, index) => (
+              <div key={index} className="flex items-start">
+                <svg className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                <div>
+                  <div className="font-semibold text-gray-900 text-sm">{fact.label}</div>
+                  <div className="text-gray-600 text-sm">{fact.detail}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Investment note. Piarco is seven minutes away, which is the single
+            fact that makes this interesting to a landlord rather than only to
+            a family. No yield figures: we have no rental comparables for this
+            street, and an invented number is worse than none. */}
+        <div className="mt-8 bg-gray-900 text-white p-8 rounded-lg shadow-sm">
+          <h3 className="text-2xl font-bold mb-4">For Investors</h3>
+          <div className="grid md:grid-cols-3 gap-6 text-sm">
+            <div>
+              <div className="text-green-400 font-semibold mb-1">Seven minutes from Piarco</div>
+              <p className="text-gray-300">
+                Close enough for airline crew, corporate tenants and short-stay guests,
+                on a quiet residential street rather than a main road.
+              </p>
+            </div>
+            <div>
+              <div className="text-green-400 font-semibold mb-1">{PRICE_PER_SQ_FT} per square foot</div>
+              <p className="text-gray-300">
+                3,100 sq ft of house on 10,000 sq ft of freehold land, asking
+                {' '}{BELOW_VALUATION_PCT}% below a professional valuation.
+              </p>
+            </div>
+            <div>
+              <div className="text-green-400 font-semibold mb-1">Room to extend</div>
+              <p className="text-gray-300">
+                A 50&#39; &times; 200&#39; lot with the house well forward of the rear boundary,
+                plus existing plumbing for an additional toilet in the backyard.
+              </p>
+            </div>
           </div>
         </div>
 
